@@ -1,5 +1,5 @@
 # 主文件 config.yaml 不添加到 Github 仓库
-config.yaml
+config.json
 
 # 忽略所有 Vim 的持久撤销文件 (Persistent Undo)
 *.un~
