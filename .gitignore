@@ -1,0 +1,19 @@
+# 主文件 config.yaml 不添加到 Github 仓库
+config.yaml
+
+# 忽略所有 Vim 的持久撤销文件 (Persistent Undo)
+*.un~
+
+# 忽略所有 Vim 的备份文件
+*~
+
+# 忽略所有 Vim 的交换文件 (Swap files)
+*.swp
+*.swo
+
+# 忽略 macOS 系统产生的文件夹索引文件
+.DS_Store
+
+# 忽略一些可能产生的临时日志或缓存
+*.log
+

@@ -1,0 +1,124 @@
+// 把三个 rule-set 文件放到你的服务器
+// https://sub.seanscoo.uk/rules/rules-direct.json
+// https://sub.seanscoo.uk/rules/rules-proxy.json
+// https://sub.seanscoo.uk/rules/rules-ip.json
+
+{
+  "log": {
+    "disabled": false,
+    "level": "info"
+  },
+
+  "dns": {
+    "servers": [
+      {
+        "tag": "local",
+        "address": "223.5.5.5",
+        "detour": "direct"
+      },
+      {
+        "tag": "remote",
+        "address": "https://1.1.1.1/dns-query",
+        "detour": "proxy"
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "direct"
+      },
+      {
+        "server": "remote"
+      }
+    ],
+    "strategy": "ipv4_only"
+  },
+
+  "inbounds": [
+    {
+      "type": "socks",
+      "tag": "socks-in",
+      "listen": "127.0.0.1",
+      "listen_port": 1080
+    },
+    {
+      "type": "http",
+      "tag": "http-in",
+      "listen": "127.0.0.1",
+      "listen_port": 8080
+    }
+  ],
+
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "proxy",
+      "outbounds": [
+        "auto",
+        "provider"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "auto",
+      "outbounds": [
+        "provider"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "10m"
+    },
+    {
+      "type": "provider",
+      "tag": "provider",
+      "url": "https://sub.seanscoo.uk/sb",
+      "interval": "6h"
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    }
+  ],
+
+  "route": {
+    "rule_set": [
+      {
+        "tag": "direct",
+        "type": "remote",
+        "format": "sing-box",
+        "url": "https://sub.seanscoo.uk/rules/rules-direct.json"
+      },
+      {
+        "tag": "proxy",
+        "type": "remote",
+        "format": "sing-box",
+        "url": "https://sub.seanscoo.uk/rules/rules-proxy.json"
+      },
+      {
+        "tag": "proxy-ip",
+        "type": "remote",
+        "format": "sing-box",
+        "url": "https://sub.seanscoo.uk/rules/rules-ip.json"
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": "direct",
+        "outbound": "direct"
+      },
+      {
+        "rule_set": "proxy",
+        "outbound": "proxy"
+      },
+      {
+        "rule_set": "proxy-ip",
+        "outbound": "proxy"
+      },
+      {
+        "outbound": "proxy"
+      }
+    ]
+  }
+}
